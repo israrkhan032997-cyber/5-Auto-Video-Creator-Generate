@@ -1,0 +1,6 @@
+models/
+.env.local
+node_modules/
+dist/
+.env.motion
+runtime.cjs

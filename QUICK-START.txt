@@ -1,0 +1,32 @@
+FRAMEWELL CLOUD | Windows par setup
+
+1. Purani CMD mein Ctrl+C se studio band karein. Framewell-Cloud-Windows.zip ko naye folder mein Extract All karein. Source ZIP alag hai, usko Windows folder ke andar extract nahi karna.
+2. Folder mein address bar par cmd likhein aur Enter karein. Pehli dafa dono commands alag alag chalayein.
+
+   copy .env.example .env.local
+   notepad .env.local
+
+3. Har key ko uske = ke baad paste karein. Khali optional lines waise hi rehne dein.
+
+   HF_TOKEN             https://huggingface.co/settings/tokens
+   GROQ_API_KEY         https://console.groq.com/keys
+   GEMINI_API_KEY       https://aistudio.google.com/apikey
+   ELEVENLABS_API_KEY   https://elevenlabs.io/app/settings/api-keys
+
+   Free personal Hugging Face token recommended hai. Minimum permissions rakhein. Guest mode mein quota kam hota hai. Gemini ki aik hi key script aur voice dono ke liye hai. Microsoft Edge aur Kokoro ke liye key nahi chahiye. Groq aur ElevenLabs ki purani working keys use kar sakte hain. Save karke Notepad band karein.
+4. Start-Windows.cmd double-click karein. CMD khula rakhein. Agar browser khud na khule to http://127.0.0.1:4188 open karein. Node 24 LTS ya compatible newer Node aur FFmpeg with libass aur libx264 chahiye. Check ke liye node -v aur ffmpeg -version use karein.
+5. Setup mein configured keys dekhein. Iska matlab key save hui hai. Asal verification pehli request par hogi.
+6. Topic likh kar Generate script dabayein. Groq pehle chalega. Failure par Gemini try hoga. Pehle chhote test ke liye Write my own script bhi use kar sakte hain.
+7. Script approve karein. ElevenLabs select karne par available order ElevenLabs, Gemini, Microsoft Edge aur phir Kokoro hai. Direct Kokoro select karne par text isi device par rehta hai jab tak aap video ke liye audio upload na karein. Kokoro ka first download lagbhag 95 MB hai. My voice se recording ya audio upload bhi ho sakta hai.
+8. Voice sun kar approve karein. Pehle 3-5 second ki recording aur 720p try karein. Saaf front-facing photo use karein. Private media upload na karein. Reels ke liye 9:16, normal YouTube ke liye 16:9 aur square ke liye 1:1 hai.
+9. MoDA Fast default hai. Permission checkbox ke baad Render with MoDA Fast dabayein. Model ki request fail hone par app SadTalker try karegi. Aap SadTalker directly bhi select kar sakte hain. GPU quota shared hai. Doosra model quota ki guarantee nahi deta.
+10. Export mein original MP4, raw result, SRT ya captions ke sath MP4 save karein. Lower aur Top position switch ho sakti hai. Off se clean video lein. Recording ke lafz script se match rakhein. Caption timing andazay se set hoti hai.
+11. Final ke liye 1080p select karein. Cloud model ke result ka detail aur crop badal sakta hai. Video aur SRT foran save karein. Browser sirf aik draft rakhta hai. New video se pehle download kar lein.
+
+Agar error aaye
+- Port 4188 busy ho to pehle purani CMD band karein.
+- API key edit karne ke baad studio restart karein. Key chat, screenshot ya GitHub par share na karein.
+- GPU quota finish ho to reset ka wait karein. Network failure mein dobara submit karne se quota phir lag sakta hai.
+- FFmpeg error par Save raw MP4 se provider ka result lein.
+- Windows par CUDA, NVIDIA ya Python ki zaroorat nahi. Cloud video ke liye internet lazmi hai.
+- Sirf free use chahte hain to billing off rakhein aur Kokoro ya My voice se test karein. API services ka kharcha aur limits aapke account par depend karte hain.
