@@ -1,45 +1,72 @@
 # Framewell Cloud
 
-React and Vite presenter studio. Groq writes the first draft with Gemini as backup. ElevenLabs, Gemini, Microsoft Edge and Kokoro each offer two female and two male voice presets. Users may also record or upload a take. MoDA Fast runs on shared Hugging Face GPUs and SadTalker provides a second route.
+Framewell turns a portrait and a voice recording into a short presenter video. You can draft a script, choose a voice and export an MP4 with captions or download the subtitles separately.
 
-## Windows
+## Live Demo
 
-Read QUICK-START.txt for Roman Urdu instructions. Extract the Windows archive into a fresh folder. It includes a compiled UI and bundled Node server. Node 24 LTS and FFmpeg with libass and libx264 on PATH are recommended. Run Start-Windows.cmd and keep the console open. No Python or local CUDA models are needed.
+[Open Framewell Presenter Studio](https://5-auto-video-creator-generate-one.vercel.app/)
 
-## Source and local development
+## Website Overview
 
-Use the source archive separately. Copy .env.example to .env.local and fill only the providers you need. Run in the root folder in this order.
+![Framewell export screen showing a vertical video preview, caption placement and MP4 and SRT downloads](docs/studio-overview.webp)
 
-    npm ci --ignore-scripts
-    npm test
-    npm run build
-    npm start
+The preview shows a 12.8 second video in 9:16 format at 720p. You can save the original video before choosing where captions appear.
 
-Visit http://127.0.0.1:4188 and restart after key changes. Rebuild after modifying the UI. To regenerate the optional Windows bundle use npm run bundle. If you modify server code, rebuild the bundle or run npm start directly.
+## Tech Stack
 
-## Configuration
+| Component | Technology |
+| --- | --- |
+| Interface | React, JavaScript, Vite and CSS |
+| Server | Node.js and Vercel Functions |
+| Script writing | Groq and Gemini |
+| Speech | ElevenLabs, Gemini, Microsoft Edge and Kokoro |
+| Portrait animation | MoDA Fast and SadTalker on Hugging Face Spaces |
+| Video export | FFmpeg with libx264 and libass |
 
-| Variable | Use |
-|---|---|
-| HF_TOKEN | Optional on Windows. Personal free account recommended for shared GPU time. Guest requests share network limits. |
-| GROQ_API_KEY | Primary script model, GPT-OSS 120B |
-| GEMINI_API_KEY | Script fallback and voice, one key |
-| ELEVENLABS_API_KEY | Eleven Multilingual v2 |
-| MOTION_SECRET | Stable private server signing value for Vercel if HF_TOKEN is absent. Local launcher creates .env.motion when needed. |
-| GEMINI_SCRIPT_MODEL | Optional override for gemini-flash-latest |
-| GEMINI_TTS_MODEL | Optional override for gemini-3.8-flash-tts, requires compatible Google Interactions audio output |
+## Getting Started
 
-Microsoft Edge speech uses an unofficial client for the Read Aloud service and can fail on some networks. Kokoro synthesizes English locally after downloading the model. All cloud services depend on account permissions, network and availability. Verify the pricing and quota settings on each account, particularly before enabling paid billing. No private keys are included.
+Install Git, Node.js 24 LTS and FFmpeg. Make sure the `ffmpeg` command works in your terminal.
 
-## Vercel deployment
+1. Clone the repository and install the dependencies.
 
-1. Extract Framewell-Cloud-Source.zip. Keep package.json, vercel.json, fonts, api, lib and public at the repository root. Commit source and lockfile to your private GitHub repository. Never upload .env.local, .env.motion or access tokens.
-2. Import into Vercel using Vite and Node 24. Keep the supplied install and build commands. First deploy with no keys to inspect the interface.
-3. Enable access protection for production and previews before adding keys. Check anonymously that /api/studio is protected. The studio has no built-in login. Anyone with access can consume credits and GPU quota. In-memory limits are per server instance. Public apps need authentication and durable usage limits.
-4. Set server variables in the Vercel environment. Include HF_TOKEN or set MOTION_SECRET to a random server-only value. Generate one locally if needed.
+   ```sh
+   git clone https://github.com/israrkhan032997-cyber/5-Auto-Video-Creator-Generate.git
+   cd 5-Auto-Video-Creator-Generate
+   npm ci --ignore-scripts
+   ```
 
-       node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+2. Copy `.env.example` to `.env.local` in the project folder. On Windows, run `copy .env.example .env.local` in Command Prompt. On macOS or Linux, run `cp .env.example .env.local`. Add the keys for the services you use.
 
-5. Redeploy. Check Setup, test a short clip with authorized media and verify captions, speech and aspect ratio. Never put secrets in VITE_ variables. The setup indicators check presence only. Vercel function time, memory, and transfer limits can interrupt large renders. Download the raw result if finishing fails.
+3. Run the tests, build the interface and start the server.
 
-See PROJECT.md for providers, validation and limitations.
+   ```sh
+   npm test
+   npm run build
+   npm start
+   ```
+
+4. Open [the local studio](http://127.0.0.1:4188). For a first test, write a short script, record your voice and use a portrait you have permission to animate.
+
+Restart the server after changing keys. Run `npm run build` again after editing the interface.
+
+## Environment Variables
+
+| Variable | Purpose |
+| --- | --- |
+| `HF_TOKEN` | Uses your Hugging Face account for shared GPU requests. Guest access is limited. |
+| `GROQ_API_KEY` | Generates the first script draft. |
+| `GEMINI_API_KEY` | Enables Gemini for scripts and speech. |
+| `ELEVENLABS_API_KEY` | Enables ElevenLabs voices. |
+| `MOTION_SECRET` | Signs video requests on Vercel when `HF_TOKEN` is absent. Use a private random value. |
+| `GEMINI_SCRIPT_MODEL` | Optionally selects a different Gemini text model. |
+| `GEMINI_TTS_MODEL` | Optionally selects a compatible Gemini speech model. |
+
+You can write your own script and record narration without provider keys. Kokoro runs in the browser after downloading its voice model. Both animation models use shared GPU time, so switching models may still leave you waiting for quota to reset.
+
+## Deployment
+
+Import the repository into Vercel as a Vite project. Keep the build settings in [vercel.json](vercel.json). Set the required server variables in Vercel and redeploy.
+
+The studio has no built in login. Protect access to the API before connecting paid accounts. Keep secrets out of Git and variables prefixed with `VITE_`.
+
+See [project notes](PROJECT.md) for provider limits and [the Windows guide](QUICK-START.txt) for setup in Roman Urdu.
